@@ -93,6 +93,9 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+          # Agent PRs are opened by the factory's own GitHub App. Only that bot may start a
+          # review; every other bot (e.g. Dependabot) is still refused, so its check stays red.
+          allowed_bots: ${{ vars.FACTORY_BOT_LOGIN }}
           prompt: |
             You are the reviewing agent of a software factory. You did not write this change.
             Your instructions are in .factory/brief.md; follow them exactly.
