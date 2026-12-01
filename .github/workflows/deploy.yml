@@ -79,7 +79,7 @@ jobs:
           approver="$(jq -r '[.[] | select(.state=="approved")][0].user.login // empty' <<<"$approvals")"
           rejecter="$(jq -r '[.[] | select(.state=="rejected")][0].user.login // empty' <<<"$approvals")"
           comment="$(jq -r '[.[]][0].comment // ""' <<<"$approvals" | tr '\n' ' ' | cut -c1-300)"
-          ticket="$(printf '%s' "${MESSAGE:-}" | grep -oiE '(closes|fixes|resolves) #[0-9]+|ticket #[0-9]+' | head -1 | grep -oE '[0-9]+' || true)"
+          ticket="$(printf '%s' "${MESSAGE:-}" | grep -oiE '(closes|fixes|resolves) #[0-9]+' | head -1 | grep -oE '[0-9]+' || true)"
           if [ -n "$approver" ]; then actor="$approver"; result="approved"
           elif [ -n "$rejecter" ]; then actor="$rejecter"; result="rejected"
           elif [ "$DEPLOY_RESULT" = "success" ]; then
