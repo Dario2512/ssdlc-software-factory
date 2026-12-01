@@ -10,8 +10,10 @@
 name: agent-write
 
 on:
+  # Only "opened": the ticket form adds the "ticket" label at creation, and GitHub then
+  # sends both "opened" and "labeled". Listening to both started the writer twice.
   issues:
-    types: [opened, labeled]
+    types: [opened]
 
 permissions: {}
 
@@ -27,8 +29,7 @@ jobs:
     name: gate
     if: >-
       github.event.issue.state == 'open' &&
-      contains(github.event.issue.labels.*.name, 'ticket') &&
-      (github.event.action == 'opened' || github.event.label.name == 'ticket')
+      contains(github.event.issue.labels.*.name, 'ticket')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
