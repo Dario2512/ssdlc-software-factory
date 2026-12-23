@@ -116,6 +116,7 @@ jobs:
             Return your verdict as structured output.
           claude_args: >-
             --model ${{ env.AGENT_MODEL }}
+            --permission-mode default
             --max-turns 20
             --allowedTools Read,Glob,Grep
             --disallowedTools Bash,Write,Edit,WebFetch,WebSearch,NotebookEdit,Task

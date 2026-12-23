@@ -108,6 +108,7 @@ jobs:
             .factory/pr-body.md in the format AGENTS.md gives.
           claude_args: >-
             --model ${{ env.AGENT_MODEL }}
+            --permission-mode default
             --max-turns 25
             --allowedTools Read,Write,Edit,Glob,Grep
             --disallowedTools Bash,WebFetch,WebSearch,NotebookEdit,Task
